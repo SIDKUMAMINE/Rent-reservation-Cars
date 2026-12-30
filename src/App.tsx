@@ -5,6 +5,7 @@ import { Fleet } from './components/Fleet'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { Location } from './components/Location'
 import { Road } from './components/Road'
 import { Tips } from './components/Tips'
 import { fleet } from './config'
@@ -66,6 +67,7 @@ export function App() {
         <Booking t={t} lang={lang} catalog={catalog} draft={draft} update={update} searchRequest={searchRequest} />
         <Road t={t} car={car} />
         <Tips t={t} />
+        <Location t={t} lang={lang} />
         <div className="zellige" aria-hidden="true" />
       </main>
       <Footer t={t} />

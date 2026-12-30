@@ -27,6 +27,7 @@ npm run build    # version à mettre en ligne, dans dist/
 Dans `src/config.ts` :
 
 - `contact` : WhatsApp, téléphone, Instagram, e-mail et adresse. Un champ vide n'apparaît pas.
+- `contact.mapPlace` : lieu exact de la carte Google Maps (coordonnées ou nom de la fiche Google). Vide, la carte suit l'adresse ou montre tout Tanger.
 - `fleet` : photo, places, valises et couleur de chaque voiture. Placez les photos dans `public/photos/`. Sans photo, le site affiche un dessin.
 - `heroPhoto` : photo de l'accueil.
 - `madPerEuro` : taux pour le prix indicatif en euros, à mettre à jour de temps en temps.
