@@ -1,0 +1,49 @@
+import type { CarKind } from './scenes/Car'
+
+/**
+ * Tout ce que l'agence doit pouvoir modifier est ici.
+ * Un champ laissé vide n'apparaît pas sur le site.
+ */
+export const contact = {
+  /** Numéro WhatsApp au format international, chiffres seulement (ex. 212 suivi du numéro sans le 0). */
+  whatsapp: '',
+  /** Téléphone tel qu'il doit être affiché. */
+  phone: '',
+  email: '',
+  /** Nom du compte Instagram, sans @. */
+  instagram: 'rent_car_baraka',
+  address: '',
+}
+
+/** Photo de l'accueil dans public/, ex. "photos/accueil.jpg". Vide : le décor dessiné de Tanger. */
+export const heroPhoto = ''
+
+/** Dirhams pour 1 euro (environ 11 en décembre 2026). Sert au prix indicatif en euros ; 0 pour le masquer. */
+export const madPerEuro = 11
+
+export type CarId = 'citadine' | 'berline' | 'suv' | 'familiale'
+
+export interface FleetCar {
+  id: CarId
+  kind: CarKind
+  seats: number
+  bags: number
+  doors: number
+  /** Prix d'exemple en dirhams, affiché seulement en démonstration. Les vrais prix sont dans Supabase. */
+  demoPrice: number
+  /** Photo dans public/, ex. "photos/suv.jpg". Vide : la voiture est dessinée. */
+  photo: string
+  paint: string
+  stage: string
+  ink: string
+}
+
+export const fleet: FleetCar[] = [
+  { id: 'citadine', kind: 'hatch', seats: 5, bags: 2, doors: 5, demoPrice: 300, photo: '', paint: '#ffffff', stage: '#1746a2', ink: '#ffffff' },
+  { id: 'berline', kind: 'sedan', seats: 5, bags: 3, doors: 4, demoPrice: 400, photo: '', paint: '#1b2330', stage: '#efb63f', ink: '#0b1d3a' },
+  { id: 'suv', kind: 'suv', seats: 5, bags: 4, doors: 5, demoPrice: 600, photo: '', paint: '#c9ccd2', stage: '#0f6b52', ink: '#ffffff' },
+  { id: 'familiale', kind: 'van', seats: 7, bags: 4, doors: 5, demoPrice: 700, photo: '', paint: '#1746a2', stage: '#a9d8f3', ink: '#0b1d3a' },
+]
+
+export const pickupIds = ['airport', 'port', 'tangerMed', 'station', 'hotel'] as const
+export type PickupId = (typeof pickupIds)[number]

@@ -1,0 +1,32 @@
+{
+  "name": "el-baraka",
+  "version": "1.0.0",
+  "description": "Site de réservation El Baraka, location de voitures à Tanger",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:apercu": "tsc --noEmit && vite build --mode apercu",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/alexandria": "^6.0.0",
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true
+}

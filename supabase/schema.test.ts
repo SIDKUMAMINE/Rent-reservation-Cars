@@ -1,0 +1,54 @@
+import { readFileSync } from 'node:fs'
+import { PGlite } from '@electric-sql/pglite'
+import { beforeAll, expect, it } from 'vitest'
+
+const db = new PGlite()
+
+beforeAll(async () => {
+  await db.exec('create role anon; create role authenticated; grant usage on schema public to anon;')
+  await db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
+  await db.exec("update public.voitures set prix_jour = 300, actif = true, quantite = 1 where id = 'suv'")
+  await db.exec('set role anon')
+}, 30_000)
+
+const book = (from: string, to: string, email = 'ana@example.com', car = 'suv') =>
+  db.query<{ reference: string; jours: number; total: string }>(
+    "select * from public.reserver($1, $2, $3, 'airport', 'port', 'Ana', $4, '+34600000000', 'Spain', 'IB1', '', 'es')",
+    [car, from, to, email],
+  )
+
+it('calcule les jours et le total côté serveur', async () => {
+  const { rows } = await book('2099-05-01 10:00', '2099-05-03 12:00')
+  expect(rows[0].reference).toMatch(/^EB-[0-9A-F]{8}$/)
+  expect(rows[0].jours).toBe(3)
+  expect(Number(rows[0].total)).toBe(900)
+})
+
+it('refuse la même voiture sur une période déjà prise, mais accepte la suite', async () => {
+  await expect(book('2099-05-02 10:00', '2099-05-04 10:00')).rejects.toThrow('indisponible')
+  await expect(book('2099-05-03 12:00', '2099-05-05 12:00')).resolves.toBeTruthy()
+})
+
+it('compte les voitures prises au même moment, pas à la suite', async () => {
+  await db.exec("reset role; update public.voitures set quantite = 2 where id = 'suv'; set role anon")
+  // Deux réservations à la suite occupent une seule des deux voitures.
+  const { rows } = await db.query<{ id: string; disponible: boolean }>("select * from public.disponibilites('2099-05-01 10:00', '2099-05-05 12:00')")
+  expect(rows).toEqual([{ id: 'suv', disponible: true }])
+})
+
+it('refuse les dates passées, inversées et les voitures inactives', async () => {
+  await expect(book('2020-01-01 10:00', '2020-01-02 10:00')).rejects.toThrow('dates_invalides')
+  await expect(book('2099-07-02 10:00', '2099-07-01 10:00')).rejects.toThrow('dates_invalides')
+  await expect(book('2099-07-01 10:00', '2099-07-02 10:00', 'b@example.com', 'berline')).rejects.toThrow('indisponible')
+})
+
+it('empêche les visiteurs de lire ou modifier les réservations', async () => {
+  await expect(db.query('select * from public.reservations')).rejects.toThrow('permission denied')
+  await expect(db.query("update public.voitures set prix_jour = 1")).rejects.toThrow('permission denied')
+  expect((await db.query('select id from public.voitures')).rows).toEqual([{ id: 'suv' }])
+})
+
+it('limite les réservations répétées', async () => {
+  await book('2099-08-01 10:00', '2099-08-02 10:00')
+  await expect(book('2099-09-01 10:00', '2099-09-02 10:00')).rejects.toThrow('trop_de_demandes')
+})
