@@ -2,7 +2,7 @@
 -- Les heures sont des heures locales du Maroc.
 
 create table public.voitures (
-  id text primary key check (id in ('citadine', 'berline', 'suv', 'familiale')),
+  id text primary key check (id ~ '^[a-z0-9-]+$'),
   modele text not null default '',
   quantite integer not null default 1 check (quantite >= 0),
   prix_jour numeric(10, 2) check (prix_jour > 0),
@@ -11,7 +11,10 @@ create table public.voitures (
   check (not actif or prix_jour is not null)
 );
 
-insert into public.voitures (id) values ('citadine'), ('berline'), ('suv'), ('familiale');
+-- Mêmes identifiants que dans src/config.ts. `modele` est un repère pour l'agence, le site utilise ses propres textes.
+insert into public.voitures (id, modele) values
+  ('ibiza', 'SEAT Ibiza'), ('c4', 'Citroën C4'), ('c4-hybride', 'Citroën C4 hybride essence'), ('a3', 'Audi A3'),
+  ('t-roc', 'Volkswagen T-Roc'), ('c5-aircross', 'Citroën C5 Aircross'), ('berlingo', 'Citroën Berlingo'), ('touareg', 'Volkswagen Touareg');
 
 create table public.reservations (
   id uuid primary key default gen_random_uuid(),

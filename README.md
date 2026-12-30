@@ -38,7 +38,7 @@ Les textes sont dans `src/i18n/dict.ts` (anglais, espagnol, français). Chaque l
 L'adresse et la clé publique du projet Supabase sont dans `.env.production`, lu par `npm run build`. En local, `npm run dev` est en démonstration : prix d'exemple, rien n'est enregistré.
 
 1. Exécutez une fois `supabase/schema.sql` dans l'[éditeur SQL du projet](https://supabase.com/dashboard/project/bzngjxpontcqahssqwhf/sql/new).
-2. Dans la table `voitures`, renseignez `modele`, `quantite` et `prix_jour` (en dirhams), puis passez `actif` à `true`.
+2. Dans la table `voitures`, renseignez `quantite` et `prix_jour` (en dirhams), puis passez `actif` à `true`.
 3. Lancez `npm run build`.
 
 Pour utiliser la vraie base en local, copiez `.env.production` vers `.env.local` : les réservations de test seront alors enregistrées.

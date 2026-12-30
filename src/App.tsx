@@ -16,7 +16,7 @@ function savedDraft(): Draft {
   try {
     const saved = JSON.parse(sessionStorage.getItem('reservation') ?? '{}') as Partial<Draft>
     const draft = { ...emptyDraft, ...saved }
-    return fleet.some((c) => c.id === draft.car) ? draft : { ...draft, car: 'citadine' }
+    return fleet.some((c) => c.id === draft.car) ? draft : { ...draft, car: emptyDraft.car }
   } catch {
     return emptyDraft
   }

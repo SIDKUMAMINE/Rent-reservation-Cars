@@ -31,7 +31,7 @@ export const fieldOf: Record<DraftError, DraftField> = {
 }
 
 export const emptyDraft: Draft = {
-  car: 'citadine', from: '', fromTime: '10:00', to: '', toTime: '10:00', pickup: 'airport', dropoff: 'airport',
+  car: 'ibiza', from: '', fromTime: '10:00', to: '', toTime: '10:00', pickup: 'airport', dropoff: 'airport',
   name: '', email: '', phone: '', licence: '', arrival: '', note: '',
 }
 
