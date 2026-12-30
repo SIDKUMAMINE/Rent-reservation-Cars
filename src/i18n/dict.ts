@@ -26,6 +26,8 @@ export interface Dict {
     title: string
     text: string
     demo: string
+    testSite: string
+    testDone: string
     steps: [string, string, string]
     from: string
     to: string
@@ -105,6 +107,8 @@ const fr: Dict = {
   booking: {
     title: 'Réservez votre voiture',
     text: 'Réservez depuis chez vous, sans compte. Votre voiture vous attend à votre arrivée à Tanger.',
+    testSite: "Site de test : les prix sont des exemples et aucune voiture ne sera remise. N'entrez pas vos vraies coordonnées.",
+    testDone: "Test réussi : la réservation est enregistrée, mais aucune voiture ne sera remise.",
     demo: "Démonstration : les prix sont des exemples et aucune réservation n'est enregistrée.",
     steps: ['Dates', 'Voiture', 'Coordonnées'],
     from: 'Départ', to: 'Retour', time: 'Heure', pickup: 'Lieu de départ', dropoff: 'Lieu de retour',
@@ -177,6 +181,8 @@ const en: Dict = {
   booking: {
     title: 'Book your car',
     text: 'Book from home, no account needed. Your car is waiting when you arrive in Tangier.',
+    testSite: 'Test site: prices are examples and no car will be provided. Please do not enter your real details.',
+    testDone: 'Test successful: the booking was saved, but no car will be provided.',
     demo: 'Demo: prices are examples and no booking is saved.',
     steps: ['Dates', 'Car', 'Your details'],
     from: 'Pick-up', to: 'Return', time: 'Time', pickup: 'Pick-up place', dropoff: 'Return place',
@@ -249,6 +255,8 @@ const es: Dict = {
   booking: {
     title: 'Reserve su coche',
     text: 'Reserve desde casa, sin crear una cuenta. Su coche le espera a su llegada a Tánger.',
+    testSite: 'Sitio de prueba: los precios son ejemplos y no se entregará ningún coche. No introduzca sus datos reales.',
+    testDone: 'Prueba correcta: la reserva se ha guardado, pero no se entregará ningún coche.',
     demo: 'Demostración: los precios son ejemplos y no se guarda ninguna reserva.',
     steps: ['Fechas', 'Coche', 'Sus datos'],
     from: 'Recogida', to: 'Devolución', time: 'Hora', pickup: 'Lugar de recogida', dropoff: 'Lugar de devolución',

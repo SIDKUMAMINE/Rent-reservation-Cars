@@ -36,6 +36,7 @@ svg { display: block; }
 .btn.plain { background: none; text-decoration: underline; }
 
 /* En-tête */
+.test-banner { margin: 0; padding: 10px var(--gutter); background: var(--honey); color: var(--ink); font-weight: 600; text-align: center; }
 .header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; min-height: 64px; padding: 8px var(--gutter); background: var(--ink); color: var(--white); }
 .home { margin-right: auto; text-decoration: none; }
 .logo { display: inline-flex; align-items: baseline; gap: 10px; font-size: 1.15rem; white-space: nowrap; }

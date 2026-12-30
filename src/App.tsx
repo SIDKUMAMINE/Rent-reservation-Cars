@@ -9,7 +9,7 @@ import { Road } from './components/Road'
 import { Tips } from './components/Tips'
 import { fleet } from './config'
 import { dicts, initialLang, type Lang } from './i18n/dict'
-import { loadCatalog, type Catalog } from './lib/backend'
+import { loadCatalog, testSite, type Catalog } from './lib/backend'
 import { emptyDraft, type Draft } from './lib/booking'
 
 function savedDraft(): Draft {
@@ -57,6 +57,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {testSite && <p className="test-banner" role="note">{t.booking.testSite}</p>}
       <Header t={t} lang={lang} onLang={setLang} />
       <main>
         <Hero t={t} draft={draft} update={update} onSearch={() => setSearchRequest((n) => n + 1)} />
