@@ -39,7 +39,7 @@ it('compte les voitures prises au même moment, pas à la suite', async () => {
 it('refuse les dates passées, inversées et les voitures inactives', async () => {
   await expect(book('2020-01-01 10:00', '2020-01-02 10:00')).rejects.toThrow('dates_invalides')
   await expect(book('2099-07-02 10:00', '2099-07-01 10:00')).rejects.toThrow('dates_invalides')
-  await expect(book('2099-07-01 10:00', '2099-07-02 10:00', 'b@example.com', 'c5')).rejects.toThrow('indisponible')
+  await expect(book('2099-07-01 10:00', '2099-07-02 10:00', 'b@example.com', 'c5-aircross')).rejects.toThrow('indisponible')
 })
 
 it('empêche les visiteurs de lire ou modifier les réservations', async () => {
@@ -57,6 +57,8 @@ it('ajoute les voitures et les prix de test', async () => {
   await db.exec('reset role')
   await db.exec(readFileSync(new URL('./exemples-test.sql', import.meta.url), 'utf8'))
   await db.exec('set role anon')
-  const { rows } = await db.query<{ id: string; prix: number }>('select id, prix_jour::float as prix from public.voitures order by prix_jour')
-  expect(rows).toEqual([{ id: 'ibiza', prix: 300 }, { id: 'c4', prix: 400 }, { id: 'c4-hybride', prix: 450 }, { id: 't-roc', prix: 550 }, { id: 'c5', prix: 600 }])
+  const { rows } = await db.query<{ id: string; prix: number }>('select id, prix_jour::float as prix from public.voitures order by prix_jour, id')
+  expect(rows).toEqual([
+    { id: 'ibiza', prix: 300 }, { id: 'c4', prix: 400 }, { id: 'c4-hybride', prix: 450 }, { id: 'berlingo', prix: 500 }, { id: 'a3', prix: 550 }, { id: 't-roc', prix: 550 }, { id: 'c5-aircross', prix: 600 }, { id: 'touareg', prix: 1200 },
+  ])
 })
