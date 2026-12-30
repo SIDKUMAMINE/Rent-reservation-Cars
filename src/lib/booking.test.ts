@@ -3,7 +3,7 @@ import { dicts } from '../i18n/dict'
 import { buildMessage, emptyDraft, formatPrice, moroccoNow, rentalDays, validateDriver, validateTrip, whatsappLink, type Draft } from './booking'
 
 const draft: Draft = {
-  ...emptyDraft, car: 'suv', from: '2027-03-26', to: '2027-03-30', name: 'Ana', email: 'ana@example.com', phone: '+34 600 000 000', licence: 'Spain',
+  ...emptyDraft, car: 't-roc', from: '2027-03-26', to: '2027-03-30', name: 'Ana', email: 'ana@example.com', phone: '+34 600 000 000', licence: 'Spain',
 }
 
 describe('rentalDays', () => {
@@ -48,7 +48,7 @@ it('écrit la référence dans le message de chaque langue', () => {
   for (const t of Object.values(dicts)) {
     const text = buildMessage(draft, { reference: 'EB-1', days: 4, total: 1200 }, t)
     expect(text).toContain('EB-1')
-    expect(text).toContain(t.fleet.cars.suv.name)
+    expect(text).toContain(t.fleet.cars['t-roc'].name)
   }
   expect(whatsappLink('+212 600-000000', 'a & b')).toBe('https://wa.me/212600000000?text=a%20%26%20b')
 })
