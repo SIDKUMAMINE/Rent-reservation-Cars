@@ -11,7 +11,7 @@ Site de réservation en ligne pour les touristes étrangers, en anglais, espagno
 - **Tests** : Vitest, et PGlite pour tester le vrai schéma SQL sans serveur.
 - **Intégration continue** : GitHub Actions lance les tests et la compilation à chaque modification.
 
-Le site fonctionne pour l'instant en démonstration, avec des prix d'exemple.
+La version compilée utilise le projet Supabase de l'agence. `npm run dev` reste en démonstration, avec des prix d'exemple.
 
 ## Lancer le site
 
@@ -35,12 +35,13 @@ Les textes sont dans `src/i18n/dict.ts` (anglais, espagnol, français). Le site 
 
 ## Activer les réservations
 
-Sans Supabase, le site est en démonstration : prix d'exemple, rien n'est enregistré.
+L'adresse et la clé publique du projet Supabase sont dans `.env.production`, lu par `npm run build`. En local, `npm run dev` est en démonstration : prix d'exemple, rien n'est enregistré.
 
-1. Créez un projet sur supabase.com et exécutez `supabase/schema.sql` dans l'éditeur SQL.
+1. Exécutez une fois `supabase/schema.sql` dans l'[éditeur SQL du projet](https://supabase.com/dashboard/project/bzngjxpontcqahssqwhf/sql/new).
 2. Dans la table `voitures`, renseignez `modele`, `quantite` et `prix_jour` (en dirhams), puis passez `actif` à `true`.
-3. Copiez `.env.example` vers `.env.local`, puis renseignez l'URL et la clé publiable (`sb_publishable_…`).
-4. Lancez `npm run build`.
+3. Lancez `npm run build`.
+
+Pour utiliser la vraie base en local, copiez `.env.production` vers `.env.local` : les réservations de test seront alors enregistrées.
 
 Les réservations arrivent dans la table `reservations`. Passez `statut` à `confirmee` ou à `annulee` : une réservation annulée libère la voiture. La base refuse une réservation quand toutes les voitures de la catégorie sont prises, et calcule elle-même le prix.
 
