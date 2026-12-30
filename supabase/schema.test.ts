@@ -52,3 +52,11 @@ it('limite les réservations répétées', async () => {
   await book('2099-08-01 10:00', '2099-08-02 10:00')
   await expect(book('2099-09-01 10:00', '2099-09-02 10:00')).rejects.toThrow('trop_de_demandes')
 })
+
+it('ajoute les voitures et les prix de test', async () => {
+  await db.exec('reset role')
+  await db.exec(readFileSync(new URL('./exemples-test.sql', import.meta.url), 'utf8'))
+  await db.exec('set role anon')
+  const { rows } = await db.query<{ id: string; prix: number }>('select id, prix_jour::float as prix from public.voitures order by prix_jour')
+  expect(rows).toEqual([{ id: 'citadine', prix: 300 }, { id: 'berline', prix: 400 }, { id: 'suv', prix: 600 }, { id: 'familiale', prix: 700 }])
+})

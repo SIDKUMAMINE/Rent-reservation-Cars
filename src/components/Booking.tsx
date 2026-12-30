@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { contact, fleet, madPerEuro, type CarId, type FleetCar } from '../config'
 import type { Dict, Lang } from '../i18n/dict'
-import { book, demo, findAvailable, type BookingFailure, type Catalog } from '../lib/backend'
+import { book, demo, findAvailable, testSite, type BookingFailure, type Catalog } from '../lib/backend'
 import { buildMessage, fieldOf, formatMoment, formatPrice, rentalDays, validateDriver, validateTrip, whatsappLink, type Confirmation, type Draft, type DraftError, type DraftField } from '../lib/booking'
 import { Car } from '../scenes/Car'
 import { Field, PlaceSelect, TripFields, type UpdateDraft } from './fields'
@@ -119,6 +119,7 @@ export function Booking({ t, lang, catalog, draft, update, searchRequest }: Prop
       <h2 ref={headingRef} tabIndex={-1}>{b.title}</h2>
       <p className="lead">{b.text}</p>
       {demo && <p className="demo">{b.demo}</p>}
+      {!demo && testSite && <p className="demo">{b.testSite}</p>}
       {step !== 'done' && (
         <ol className="steps">
           {b.steps.map((label, i) => {
@@ -210,8 +211,8 @@ export function Booking({ t, lang, catalog, draft, update, searchRequest }: Prop
 
       {step === 'done' && done && (
         <div className="card done" role="status">
-          <h3 className="wide">{demo ? b.demoDone : b.doneTitle}</h3>
-          {!demo && <p className="wide">{b.doneText}</p>}
+          <h3 className="wide">{demo ? b.demoDone : testSite ? b.testDone : b.doneTitle}</h3>
+          {!demo && !testSite && <p className="wide">{b.doneText}</p>}
           <p className="amount wide"><b>{done.confirmation.reference}</b><Price mad={done.confirmation.total} locale={t.locale} /></p>
           <pre className="wide">{message}</pre>
           <div className="actions wide">

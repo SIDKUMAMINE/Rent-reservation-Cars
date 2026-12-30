@@ -45,4 +45,12 @@ Pour utiliser la vraie base en local, copiez `.env.production` vers `.env.local`
 
 Les réservations arrivent dans la table `reservations`. Passez `statut` à `confirmee` ou à `annulee` : une réservation annulée libère la voiture. La base refuse une réservation quand toutes les voitures de la catégorie sont prises, et calcule elle-même le prix.
 
+## Site de test en ligne
+
+Chaque modification de `main` met le site à jour sur GitHub Pages (`.github/workflows/deploy.yml`). Dans GitHub, choisissez une fois **Settings > Pages > Source : GitHub Actions**.
+
+`supabase/exemples-test.sql` ajoute des quantités et des prix inventés. Tant que `VITE_TEST_SITE=true` dans `.env.production`, le site affiche un bandeau « site de test » et n'est pas indexé.
+
+Avant l'ouverture aux vrais clients : mettez les vraies voitures et les vrais prix, effacez les réservations de test, passez `VITE_TEST_SITE` à `false` et choisissez un hébergement prévu pour un site commercial.
+
 À prévoir ensuite : un e-mail automatique à l'agence et au client, une protection anti-robots, et les pages de conditions de location et de confidentialité.

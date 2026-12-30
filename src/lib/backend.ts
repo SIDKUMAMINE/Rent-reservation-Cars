@@ -7,6 +7,9 @@ const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
 /** Sans Supabase, le site tourne en démonstration : prix d'exemple, rien n'est enregistré. */
 export const demo = !url || !key
 
+/** Site public de test : les réservations sont enregistrées, mais les prix sont inventés. */
+export const testSite = import.meta.env.VITE_TEST_SITE === 'true'
+
 export interface Offer {
   model: string
   pricePerDay: number
