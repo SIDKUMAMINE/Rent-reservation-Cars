@@ -13,6 +13,11 @@ export const contact = {
   /** Nom du compte Instagram, sans @. */
   instagram: 'rent_car_baraka',
   address: '',
+  /**
+   * Lieu exact sur la carte Google : coordonnées (« 35.7595,-5.8340 ») ou nom de la fiche Google.
+   * Vide : la carte suit l'adresse ci-dessus ou, sans adresse, montre toute la ville.
+   */
+  mapPlace: '',
 }
 
 /** Photo de l'accueil dans public/, ex. "photos/accueil.jpg". Vide : le décor dessiné de Tanger. */
