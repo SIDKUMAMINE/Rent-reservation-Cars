@@ -156,7 +156,7 @@ const en: Dict = {
   pageDescription: 'Book your rental car in Tangier online before you travel. Pick up at the airport, the port or your hotel, then drive to Chefchaouen, Asilah and Tetouan.',
   nav: { fleet: 'Cars', road: 'Day trips', tips: 'Driving in Morocco', book: 'Book now', lang: 'Language' },
   hero: {
-    title: 'Rent your car in Tangier',
+    title: 'Rent a car in Tangier',
     text: 'Book online before you travel. Comfortable, elegant cars delivered in Tangier.',
     go: 'See available cars', spain: 'Spain',
   },

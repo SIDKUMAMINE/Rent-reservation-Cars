@@ -30,7 +30,7 @@ export function TangierScene({ scroll, spain }: { scroll: MotionValue<number>; s
       <motion.g style={{ y: far }}>
         <path d="M0 338 Q90 304 170 316 T340 300 Q430 282 520 312 T720 322 Q800 326 860 338 V360 H0Z" fill="#8fd6da" />
         <path d="M130 338 Q250 312 360 322 T640 338Z" fill="#74c6cd" />
-        <text x="318" y="288" textAnchor="middle" className="scene-label">{spain}</text>
+        <text x="380" y="332" textAnchor="middle" className="scene-label">{spain}</text>
       </motion.g>
       <rect y="336" width="1440" height="304" fill="url(#sea)" />
       <path d="M560 338 h170 l-40 60 h40 l-90 90 h-170 l50 -90 h50z" fill="#ffe680" opacity=".28" />
@@ -53,7 +53,7 @@ export function TangierScene({ scroll, spain }: { scroll: MotionValue<number>; s
         <Palm x={1120} y={530} h={140} />
         <Palm x={700} y={540} h={110} />
       </motion.g>
-      <Gulls x={300} y={210} />
+      <Gulls x={1080} y={110} />
       <path d="M0 560 Q200 528 420 540 T800 530 Q1100 520 1440 540 V640 H0Z" fill="#0d5b50" />
       <path d="M0 580 Q300 552 640 562 T1440 560 V640 H0Z" fill="#0a4a48" />
     </svg>

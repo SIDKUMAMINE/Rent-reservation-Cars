@@ -53,6 +53,8 @@ svg { display: block; }
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero .scene { height: calc(100% - 124px); }
 .scene-label { font: 600 17px 'Alexandria Variable', sans-serif; fill: #0a5a6b; }
+/* Écran bas : le titre descend jusqu'à la côte espagnole. */
+@media (max-height: 760px) { .scene-label { display: none; } }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero:has(.hero-photo)::after { content: ""; position: absolute; inset: 0 0 40%; background: linear-gradient(#0b1d3acc, #0b1d3a00); }
 .hero:has(.hero-photo) .hero-copy { color: var(--white); }
