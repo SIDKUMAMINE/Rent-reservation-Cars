@@ -8,6 +8,7 @@ export type StopId = 'spartel' | 'asilah' | 'tetouan' | 'chaouen'
 export interface Dict {
   locale: string
   pageTitle: string
+  pageDescription: string
   nav: { fleet: string; road: string; tips: string; book: string; lang: string }
   hero: { title: string; text: string; go: string; spain: string }
   fleet: {
@@ -76,7 +77,8 @@ export interface Dict {
 
 const fr: Dict = {
   locale: 'fr-FR',
-  pageTitle: 'El Baraka, location de voitures à Tanger',
+  pageTitle: 'Location de voiture à Tanger, Maroc | El Baraka',
+  pageDescription: "Réservez en ligne votre voiture de location à Tanger avant votre voyage. Prise en charge à l'aéroport, au port ou à votre hôtel, puis en route vers Chefchaouen, Asilah et Tétouan.",
   nav: { fleet: 'Voitures', road: 'Escapades', tips: 'Conduire au Maroc', book: 'Réserver', lang: 'Langue' },
   hero: {
     title: 'Louez votre voiture à Tanger',
@@ -150,7 +152,8 @@ const fr: Dict = {
 
 const en: Dict = {
   locale: 'en-GB',
-  pageTitle: 'El Baraka, car rental in Tangier',
+  pageTitle: 'Car rental in Tangier, Morocco | El Baraka',
+  pageDescription: 'Book your rental car in Tangier online before you travel. Pick up at the airport, the port or your hotel, then drive to Chefchaouen, Asilah and Tetouan.',
   nav: { fleet: 'Cars', road: 'Day trips', tips: 'Driving in Morocco', book: 'Book now', lang: 'Language' },
   hero: {
     title: 'Rent your car in Tangier',
@@ -224,7 +227,8 @@ const en: Dict = {
 
 const es: Dict = {
   locale: 'es-ES',
-  pageTitle: 'El Baraka, alquiler de coches en Tánger',
+  pageTitle: 'Alquiler de coches en Tánger, Marruecos | El Baraka',
+  pageDescription: 'Reserve en línea su coche de alquiler en Tánger antes de viajar. Recogida en el aeropuerto, el puerto o su hotel, y en ruta hacia Chefchaouen, Asilah y Tetuán.',
   nav: { fleet: 'Coches', road: 'Excursiones', tips: 'Conducir en Marruecos', book: 'Reservar', lang: 'Idioma' },
   hero: {
     title: 'Alquile su coche en Tánger',
@@ -298,13 +302,28 @@ const es: Dict = {
 
 export const dicts: Record<Lang, Dict> = { en, es, fr }
 
+export const langs = Object.keys(dicts) as Lang[]
+
+/** Chaque langue a sa propre adresse, pour que Google puisse les proposer séparément. */
+export const pagePath: Record<Lang, string> = { en: '', es: 'es/', fr: 'fr/' }
+
+/** L'aperçu tient dans un seul fichier : la langue y change sans changer de page. */
+export const singlePage = import.meta.env.MODE === 'apercu'
+
+/** Chemin vers la racine du site depuis la page d'une langue. */
+export const rootFrom = (lang: Lang) => (singlePage || !pagePath[lang] ? './' : '../')
+
 export function initialLang(): Lang {
-  try {
-    const saved = localStorage.getItem('lang')
-    if (saved && saved in dicts) return saved as Lang
-  } catch {
-    // Stockage indisponible : on suit la langue du navigateur.
-  }
+  if (!singlePage) return langs.find((l) => pagePath[l] && location.pathname.includes(`/${pagePath[l]}`)) ?? 'en'
   const nav = navigator.language.slice(0, 2)
   return nav in dicts ? (nav as Lang) : 'en'
+}
+
+/** Retient le choix du visiteur : la page d'accueil le suivra à la prochaine visite. */
+export function rememberLang(lang: Lang) {
+  try {
+    localStorage.setItem('lang', lang)
+  } catch {
+    // Stockage indisponible : le site suivra la langue du navigateur.
+  }
 }

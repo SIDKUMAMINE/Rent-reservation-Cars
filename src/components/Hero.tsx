@@ -1,18 +1,18 @@
 import { motion, useScroll } from 'motion/react'
 import { useRef } from 'react'
 import { heroPhoto } from '../config'
-import type { Dict } from '../i18n/dict'
+import { rootFrom, type Dict, type Lang } from '../i18n/dict'
 import type { Draft } from '../lib/booking'
 import { Car } from '../scenes/Car'
 import { TangierScene } from '../scenes/TangierScene'
 import { Field, PlaceSelect, TripFields, type UpdateDraft } from './fields'
 
-export function Hero({ t, draft, update, onSearch }: { t: Dict; draft: Draft; update: UpdateDraft; onSearch: () => void }) {
+export function Hero({ t, lang, draft, update, onSearch }: { t: Dict; lang: Lang; draft: Draft; update: UpdateDraft; onSearch: () => void }) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   return (
     <section className="hero" ref={ref}>
-      {heroPhoto ? <img className="hero-photo" src={heroPhoto} alt="" /> : <TangierScene scroll={scrollYProgress} spain={t.hero.spain} />}
+      {heroPhoto ? <img className="hero-photo" src={rootFrom(lang) + heroPhoto} alt="" /> : <TangierScene scroll={scrollYProgress} spain={t.hero.spain} />}
       <div className="hero-copy">
         <h1>{t.hero.title}</h1>
         <p>{t.hero.text}</p>

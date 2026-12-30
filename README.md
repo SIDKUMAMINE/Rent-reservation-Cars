@@ -31,7 +31,7 @@ Dans `src/config.ts` :
 - `heroPhoto` : photo de l'accueil.
 - `madPerEuro` : taux pour le prix indicatif en euros, à mettre à jour de temps en temps.
 
-Les textes sont dans `src/i18n/dict.ts` (anglais, espagnol, français). Le site suit la langue du navigateur, et s'affiche en anglais pour les autres langues.
+Les textes sont dans `src/i18n/dict.ts` (anglais, espagnol, français). Chaque langue a son adresse : `/` en anglais, `/es/` et `/fr/`. La page d'accueil suit la langue du navigateur.
 
 ## Activer les réservations
 
@@ -52,5 +52,15 @@ Chaque modification de `main` met le site à jour sur GitHub Pages (`.github/wor
 `supabase/exemples-test.sql` ajoute des quantités et des prix inventés. Tant que `VITE_TEST_SITE=true` dans `.env.production`, le site affiche un bandeau « site de test » et n'est pas indexé.
 
 Avant l'ouverture aux vrais clients : mettez les vraies voitures et les vrais prix, effacez les réservations de test, passez `VITE_TEST_SITE` à `false` et choisissez un hébergement prévu pour un site commercial.
+
+## Apparaître sur Google
+
+`npm run build` écrit une page complète par langue, avec son titre, sa description et les liens vers les autres langues (`src/seo.ts`). Rien n'apparaît sur Google tant que `VITE_TEST_SITE=true`. À l'ouverture :
+
+1. Dans `.env.production`, mettez le nom de domaine dans `VITE_SITE_URL` et passez `VITE_TEST_SITE` à `false`. Le plan du site `sitemap.xml` est alors créé.
+2. Ajoutez le site dans la [Search Console](https://search.google.com/search-console) et envoyez-lui l'adresse de `sitemap.xml`.
+3. Créez une [fiche Google](https://business.google.com/) pour apparaître sur Google Maps.
+
+`public/partage.jpg` est l'image affichée quand le lien est partagé, par exemple sur WhatsApp.
 
 À prévoir ensuite : un e-mail automatique à l'agence et au client, une protection anti-robots, et les pages de conditions de location et de confidentialité.

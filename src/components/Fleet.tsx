@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { fleet, madPerEuro, type CarId, type FleetCar } from '../config'
-import type { Dict } from '../i18n/dict'
+import { rootFrom, type Dict, type Lang } from '../i18n/dict'
 import type { Catalog } from '../lib/backend'
 import { formatPrice } from '../lib/booking'
 import { Car } from '../scenes/Car'
 
-export function Fleet({ t, car, catalog, onSelect }: { t: Dict; car: FleetCar; catalog: Catalog; onSelect: (id: CarId) => void }) {
+export function Fleet({ t, lang, car, catalog, onSelect }: { t: Dict; lang: Lang; car: FleetCar; catalog: Catalog; onSelect: (id: CarId) => void }) {
   const f = t.fleet
   const text = f.cars[car.id]
   const offer = catalog[car.id]
@@ -23,7 +23,7 @@ export function Fleet({ t, car, catalog, onSelect }: { t: Dict; car: FleetCar; c
         <div className="stage-floor" />
         <AnimatePresence initial={false}>
           <motion.div key={car.id} className={car.photo ? 'stage-car photo' : 'stage-car'} initial={{ x: '-110vw' }} animate={{ x: 0 }} exit={{ x: '110vw' }} transition={{ duration: 1, ease: [0.3, 0.7, 0.2, 1] }}>
-            {car.photo ? <img src={car.photo} alt={offer?.model || text.name} /> : <Car kind={car.kind} paint={car.paint} className="arriving" />}
+            {car.photo ? <img src={rootFrom(lang) + car.photo} alt={offer?.model || text.name} /> : <Car kind={car.kind} paint={car.paint} className="arriving" />}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -45,7 +45,7 @@ export function Fleet({ t, car, catalog, onSelect }: { t: Dict; car: FleetCar; c
       <div className="picker" role="group" aria-label={f.choose}>
         {fleet.map((c) => (
           <button key={c.id} type="button" aria-pressed={c.id === car.id} onClick={() => onSelect(c.id)}>
-            {c.photo ? <img src={c.photo} alt="" /> : <Car kind={c.kind} paint={c.paint} />}
+            {c.photo ? <img src={rootFrom(lang) + c.photo} alt="" /> : <Car kind={c.kind} paint={c.paint} />}
             {f.cars[c.id].name}
           </button>
         ))}
