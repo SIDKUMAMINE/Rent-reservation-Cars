@@ -11,7 +11,6 @@ export const demo = !url || !key
 export const testSite = import.meta.env.VITE_TEST_SITE === 'true'
 
 export interface Offer {
-  model: string
   pricePerDay: number
 }
 export type Catalog = Partial<Record<CarId, Offer>>
@@ -28,10 +27,10 @@ let client: ReturnType<typeof connect> | undefined
 const supabase = () => (client ??= connect())
 
 export async function loadCatalog(): Promise<Catalog> {
-  if (demo) return Object.fromEntries(fleet.map((c) => [c.id, { model: '', pricePerDay: c.demoPrice }]))
-  const { data, error } = await (await supabase()).from('voitures').select('id, modele, prix_jour')
+  if (demo) return Object.fromEntries(fleet.map((c) => [c.id, { pricePerDay: c.demoPrice }]))
+  const { data, error } = await (await supabase()).from('voitures').select('id, prix_jour')
   if (error) throw error
-  return Object.fromEntries(data.map((v) => [v.id, { model: v.modele, pricePerDay: Number(v.prix_jour) }]))
+  return Object.fromEntries(data.map((v) => [v.id, { pricePerDay: Number(v.prix_jour) }]))
 }
 
 /** Voitures libres pendant toute la période. */

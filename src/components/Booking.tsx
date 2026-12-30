@@ -159,7 +159,7 @@ export function Booking({ t, lang, catalog, draft, update, searchRequest }: Prop
                 <li key={c.id} className={free ? 'card offer' : 'card offer taken'}>
                   <CarPicture car={c} />
                   <div>
-                    <h3>{offer.model || t.fleet.cars[c.id].name}</h3>
+                    <h3>{t.fleet.cars[c.id].name}</h3>
                     <p>{t.fleet.seats(c.seats)}, {t.fleet.bags(c.bags)}</p>
                     <p className="state">{free ? b.free : b.taken}</p>
                   </div>
@@ -177,7 +177,7 @@ export function Booking({ t, lang, catalog, draft, update, searchRequest }: Prop
         <div className="checkout">
           <aside className="ticket" style={{ backgroundColor: car.stage, color: car.ink }}>
             <CarPicture car={car} />
-            <strong>{catalog[car.id]?.model || t.fleet.cars[car.id].name}</strong>
+            <strong>{t.fleet.cars[car.id].name}</strong>
             <dl>
               <div><dt>{b.from}</dt><dd>{formatMoment(draft.from, draft.fromTime, t.locale)}<br />{t.pickups[draft.pickup]}</dd></div>
               <div><dt>{b.to}</dt><dd>{formatMoment(draft.to, draft.toTime, t.locale)}<br />{t.pickups[draft.dropoff]}</dd></div>

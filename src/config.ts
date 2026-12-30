@@ -21,7 +21,7 @@ export const heroPhoto = ''
 /** Dirhams pour 1 euro (environ 11 en décembre 2026). Sert au prix indicatif en euros ; 0 pour le masquer. */
 export const madPerEuro = 11
 
-export type CarId = 'citadine' | 'berline' | 'suv' | 'familiale'
+export type CarId = 'ibiza' | 'c4' | 'c4-hybride' | 't-roc' | 'c5'
 
 export interface FleetCar {
   id: CarId
@@ -39,10 +39,11 @@ export interface FleetCar {
 }
 
 export const fleet: FleetCar[] = [
-  { id: 'citadine', kind: 'hatch', seats: 5, bags: 2, doors: 5, demoPrice: 300, photo: '', paint: '#ffffff', stage: '#1746a2', ink: '#ffffff' },
-  { id: 'berline', kind: 'sedan', seats: 5, bags: 3, doors: 4, demoPrice: 400, photo: '', paint: '#1b2330', stage: '#efb63f', ink: '#0b1d3a' },
-  { id: 'suv', kind: 'suv', seats: 5, bags: 4, doors: 5, demoPrice: 600, photo: '', paint: '#c9ccd2', stage: '#0f6b52', ink: '#ffffff' },
-  { id: 'familiale', kind: 'van', seats: 7, bags: 4, doors: 5, demoPrice: 700, photo: '', paint: '#1746a2', stage: '#a9d8f3', ink: '#0b1d3a' },
+  { id: 'ibiza', kind: 'hatch', seats: 5, bags: 2, doors: 5, demoPrice: 300, photo: '', paint: '#ffffff', stage: '#1746a2', ink: '#ffffff' },
+  { id: 'c4', kind: 'hatch', seats: 5, bags: 3, doors: 5, demoPrice: 400, photo: '', paint: '#1b2330', stage: '#efb63f', ink: '#0b1d3a' },
+  { id: 'c4-hybride', kind: 'hatch', seats: 5, bags: 3, doors: 5, demoPrice: 450, photo: '', paint: '#c9ccd2', stage: '#0f6b52', ink: '#ffffff' },
+  { id: 't-roc', kind: 'suv', seats: 5, bags: 3, doors: 5, demoPrice: 550, photo: '', paint: '#1746a2', stage: '#a9d8f3', ink: '#0b1d3a' },
+  { id: 'c5', kind: 'suv', seats: 5, bags: 4, doors: 5, demoPrice: 600, photo: '', paint: '#1b2330', stage: '#b83f24', ink: '#ffffff' },
 ]
 
 export const pickupIds = ['airport', 'port', 'tangerMed', 'station', 'hotel'] as const

@@ -89,10 +89,11 @@ const fr: Dict = {
     seats: (n) => `${n} places`, bags: (n) => `${n} valises`, doors: (n) => `${n} portes`,
     onRequest: 'Prix sur demande', perDay: 'par jour', ask: 'Réserver cette voiture',
     cars: {
-      citadine: { name: 'Citadine', text: 'Courte et maniable, elle se gare facilement près de la médina.' },
-      berline: { name: 'Berline', text: 'Un coffre fermé et du confort pour les trajets sur autoroute.' },
-      suv: { name: 'SUV', text: 'Une position haute et de la place pour les routes de montagne du Rif.' },
-      familiale: { name: 'Familiale', text: 'Sept places pour voyager ensemble dans une seule voiture.' },
+      ibiza: { name: 'SEAT Ibiza', text: 'Courte et maniable, elle se gare facilement près de la médina.' },
+      c4: { name: 'Citroën C4', text: 'Confortable en ville comme sur autoroute, avec un grand coffre pour les bagages.' },
+      'c4-hybride': { name: 'Citroën C4 hybride', text: 'Moteur essence et hybride, pour rouler en douceur en ville et sur la côte.' },
+      't-roc': { name: 'Volkswagen T-Roc', text: 'Une position haute, pratique sur les routes de montagne du Rif.' },
+      c5: { name: 'Citroën C5', text: 'De la place et du confort pour les longs trajets avec bagages.' },
     },
   },
   road: {
@@ -163,10 +164,11 @@ const en: Dict = {
     seats: (n) => `${n} seats`, bags: (n) => `${n} suitcases`, doors: (n) => `${n} doors`,
     onRequest: 'Price on request', perDay: 'per day', ask: 'Book this car',
     cars: {
-      citadine: { name: 'City car', text: 'Short and nimble, it is easy to park near the medina.' },
-      berline: { name: 'Saloon', text: 'A closed boot and a comfortable ride for motorway trips.' },
-      suv: { name: 'SUV', text: 'A high seat and plenty of room for the mountain roads of the Rif.' },
-      familiale: { name: 'People carrier', text: 'Seven seats, so everyone travels in one car.' },
+      ibiza: { name: 'SEAT Ibiza', text: 'Short and nimble, it is easy to park near the medina.' },
+      c4: { name: 'Citroën C4', text: 'Comfortable in town and on the motorway, with a good-sized boot for your luggage.' },
+      'c4-hybride': { name: 'Citroën C4 hybrid', text: 'A petrol hybrid engine, for a smooth drive in town and along the coast.' },
+      't-roc': { name: 'Volkswagen T-Roc', text: 'A high seat, handy on the mountain roads of the Rif.' },
+      c5: { name: 'Citroën C5', text: 'Space and comfort for long drives with luggage.' },
     },
   },
   road: {
@@ -237,10 +239,11 @@ const es: Dict = {
     seats: (n) => `${n} plazas`, bags: (n) => `${n} maletas`, doors: (n) => `${n} puertas`,
     onRequest: 'Precio a consultar', perDay: 'al día', ask: 'Reservar este coche',
     cars: {
-      citadine: { name: 'Urbano', text: 'Corto y ágil, se aparca con facilidad cerca de la medina.' },
-      berline: { name: 'Berlina', text: 'Maletero cerrado y comodidad para los trayectos por autopista.' },
-      suv: { name: 'SUV', text: 'Posición elevada y espacio para las carreteras de montaña del Rif.' },
-      familiale: { name: 'Familiar', text: 'Siete plazas para viajar todos en un solo coche.' },
+      ibiza: { name: 'SEAT Ibiza', text: 'Corto y ágil, se aparca con facilidad cerca de la medina.' },
+      c4: { name: 'Citroën C4', text: 'Cómodo en ciudad y en autopista, con un buen maletero para el equipaje.' },
+      'c4-hybride': { name: 'Citroën C4 híbrido', text: 'Motor híbrido de gasolina, para conducir con suavidad en ciudad y por la costa.' },
+      't-roc': { name: 'Volkswagen T-Roc', text: 'Posición elevada, práctica en las carreteras de montaña del Rif.' },
+      c5: { name: 'Citroën C5', text: 'Espacio y comodidad para trayectos largos con equipaje.' },
     },
   },
   road: {

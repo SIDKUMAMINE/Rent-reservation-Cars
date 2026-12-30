@@ -23,13 +23,13 @@ export function Fleet({ t, car, catalog, onSelect }: { t: Dict; car: FleetCar; c
         <div className="stage-floor" />
         <AnimatePresence initial={false}>
           <motion.div key={car.id} className={car.photo ? 'stage-car photo' : 'stage-car'} initial={{ x: '-110vw' }} animate={{ x: 0 }} exit={{ x: '110vw' }} transition={{ duration: 1, ease: [0.3, 0.7, 0.2, 1] }}>
-            {car.photo ? <img src={car.photo} alt={offer?.model || text.name} /> : <Car kind={car.kind} paint={car.paint} className="arriving" />}
+            {car.photo ? <img src={car.photo} alt={text.name} /> : <Car kind={car.kind} paint={car.paint} className="arriving" />}
           </motion.div>
         </AnimatePresence>
       </div>
       <div className="specs" aria-live="polite">
         <div>
-          <h3>{text.name}{offer?.model && `, ${offer.model}`}</h3>
+          <h3>{text.name}</h3>
           <p>{text.text}</p>
         </div>
         <ul>

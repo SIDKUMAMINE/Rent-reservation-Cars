@@ -88,7 +88,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 .specs ul { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; font-size: 1.08rem; }
 .price { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .price strong { font-size: 1.15rem; }
-.picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 1240px; margin: 0 auto; padding-inline: 16px; }
+.picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; max-width: 1240px; margin: 0 auto; padding-inline: 16px; }
 .picker button { padding: 6px 12px 12px; border: 3px solid transparent; border-radius: 4px; background: var(--white); color: var(--ink); font-weight: 600; transition: transform .25s; }
 .picker button:hover { transform: translateY(-4px); }
 .picker button[aria-pressed='true'] { border-color: var(--ink); box-shadow: 0 0 0 3px var(--white); }
@@ -217,6 +217,7 @@ footer a { padding: 10px 0; }
   .quick { grid-template-columns: minmax(0, 1fr); }
   .specs { grid-template-columns: minmax(0, 1fr); }
   .picker { grid-template-columns: 1fr 1fr; }
+  .picker button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .card { grid-template-columns: minmax(0, 1fr); }
   .journey-head { top: 76px; }
   .stop-text { top: 168px; padding: 14px 16px; }
