@@ -63,7 +63,6 @@ export function App({ pageLang }: { pageLang: Lang }) {
         <Road t={t} car={car} />
         <Tips t={t} />
         <Location t={t} lang={lang} />
-        <div className="zellige" aria-hidden="true" />
       </main>
       <Footer t={t} />
     </MotionConfig>
