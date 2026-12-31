@@ -9,7 +9,7 @@ import { Location } from './components/Location'
 import { Road } from './components/Road'
 import { Tips } from './components/Tips'
 import { fleet } from './config'
-import { dicts, initialLang, type Lang } from './i18n/dict'
+import { dicts, type Lang } from './i18n/dict'
 import { loadCatalog, testSite, type Catalog } from './lib/backend'
 import { emptyDraft, type Draft } from './lib/booking'
 
@@ -23,8 +23,8 @@ function savedDraft(): Draft {
   }
 }
 
-export function App() {
-  const [lang, setLang] = useState<Lang>(initialLang)
+export function App({ pageLang }: { pageLang: Lang }) {
+  const [lang, setLang] = useState<Lang>(pageLang)
   const [draft, setDraft] = useState<Draft>(savedDraft)
   const [catalog, setCatalog] = useState<Catalog>({})
   const [searchRequest, setSearchRequest] = useState(0)
@@ -40,11 +40,6 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     document.title = t.pageTitle
-    try {
-      localStorage.setItem('lang', lang)
-    } catch {
-      // Stockage indisponible : la langue est redemandée à la prochaine visite.
-    }
   }, [lang, t])
 
   // La réservation en cours survit à un rechargement, mais pas à la fermeture de l'onglet.
@@ -61,9 +56,9 @@ export function App() {
       {testSite && <p className="test-banner" role="note">{t.booking.testSite}</p>}
       <Header t={t} lang={lang} onLang={setLang} />
       <main>
-        <Hero t={t} draft={draft} update={update} onSearch={() => setSearchRequest((n) => n + 1)} />
+        <Hero t={t} lang={lang} draft={draft} update={update} onSearch={() => setSearchRequest((n) => n + 1)} />
         <div className="zellige" aria-hidden="true" />
-        <Fleet t={t} car={car} catalog={catalog} onSelect={(id) => update({ car: id })} />
+        <Fleet t={t} lang={lang} car={car} catalog={catalog} onSelect={(id) => update({ car: id })} />
         <Booking t={t} lang={lang} catalog={catalog} draft={draft} update={update} searchRequest={searchRequest} />
         <Road t={t} car={car} />
         <Tips t={t} />
