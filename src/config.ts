@@ -6,9 +6,9 @@ import type { CarKind } from './scenes/Car'
  */
 export const contact = {
   /** Numéro WhatsApp au format international, chiffres seulement (ex. 212 suivi du numéro sans le 0). */
-  whatsapp: '',
+  whatsapp: '212669059123',
   /** Téléphone tel qu'il doit être affiché. */
-  phone: '',
+  phone: '+212 669-059123',
   email: '',
   /** Nom du compte Instagram, sans @. */
   instagram: 'rent_car_baraka',
