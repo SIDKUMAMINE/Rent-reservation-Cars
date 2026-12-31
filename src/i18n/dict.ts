@@ -73,7 +73,7 @@ export interface Dict {
   pickups: Record<PickupId, string>
   tips: { title: string; speedTitle: string; speeds: [string, string, string]; items: { q: string; a: string }[]; helpTitle: string; help: [string, string, string] }
   location: { title: string; area: string; delivery: string; open: string; mapTitle: string }
-  footer: { line: string; top: string }
+  footer: { title: string; line: string; top: string }
 }
 
 const fr: Dict = {
@@ -153,7 +153,7 @@ const fr: Dict = {
     helpTitle: "Numéros d'urgence", help: ['Police, en ville', 'Gendarmerie, hors des villes', 'Ambulance et pompiers'],
   },
   location: { title: 'Où nous trouver', area: 'Tanja Balia et Boukhalef, Tanger', delivery: 'Livraison de la voiture possible à Tanger.', open: 'Ouvrir dans Google Maps', mapTitle: 'Carte Google Maps de Tanger' },
-  footer: { line: 'Location de voitures à Tanger, Maroc', top: 'Haut de page' },
+  footer: { title: 'Une question avant de partir ?', line: 'Location de voitures à Tanger, Maroc', top: 'Haut de page' },
 }
 
 const en: Dict = {
@@ -233,7 +233,7 @@ const en: Dict = {
     helpTitle: 'Emergency numbers', help: ['Police, in towns', 'Gendarmerie, outside towns', 'Ambulance and fire'],
   },
   location: { title: 'Where to find us', area: 'Tanja Balia and Boukhalef, Tangier', delivery: 'We can deliver the car to you in Tangier.', open: 'Open in Google Maps', mapTitle: 'Google Maps view of Tangier' },
-  footer: { line: 'Car rental in Tangier, Morocco', top: 'Back to top' },
+  footer: { title: 'Any questions before you travel?', line: 'Car rental in Tangier, Morocco', top: 'Back to top' },
 }
 
 const es: Dict = {
@@ -313,7 +313,7 @@ const es: Dict = {
     helpTitle: 'Teléfonos de emergencia', help: ['Policía, en ciudad', 'Gendarmería, fuera de las ciudades', 'Ambulancia y bomberos'],
   },
   location: { title: 'Dónde estamos', area: 'Tanja Balia y Boukhalef, Tánger', delivery: 'Podemos entregarle el coche en Tánger.', open: 'Abrir en Google Maps', mapTitle: 'Mapa de Tánger en Google Maps' },
-  footer: { line: 'Alquiler de coches en Tánger, Marruecos', top: 'Volver arriba' },
+  footer: { title: '¿Alguna pregunta antes de viajar?', line: 'Alquiler de coches en Tánger, Marruecos', top: 'Volver arriba' },
 }
 
 export const dicts: Record<Lang, Dict> = { en, es, fr }
